@@ -298,13 +298,13 @@ def solve_batch(data):
 
 def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.environ.setdefault("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()
     result = solve_batch(data)
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open(os.path.join(out_dir, out_name), "wb") as f:
+    with open(os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], os.path.basename(out_name)), "wb") as f:
         f.write(result)
 
 
